@@ -1,2 +1,36 @@
-<p>table-page works!</p>
-<app-table></app-table>
+<div>
+  <button routerLink="/add-item">
+    ნივთის დამატება
+  </button>
+
+  <label>ადგილმდებარეობა:</label>
+  <select [(ngModel)]="selectedLocation" (change)="onFilterOrSortChange()">
+    <option value="ყველა">ყველა</option>
+    <option *ngFor="let loc of locations" [value]="loc">
+      {{ loc }}
+    </option>
+  </select>
+
+  <label>სორტირება:</label>
+  <select [(ngModel)]="sortBy" (change)="onFilterOrSortChange()">
+    <option value="name">სახელით</option>
+    <option value="price">ფასით</option>
+  </select>
+</div>
+
+<app-table 
+  [items]="displayedItems" 
+  (delete)="onItemDelete($event)">
+</app-table>
+
+<app-pagination  
+  *ngIf="totalPages > 1"
+  [currentPage]="currentPage" 
+  [totalPages]="totalPages" 
+  (pageChange)="onPageChange($event)"
+>
+</app-pagination>
+
+<span>
+  სულ ნაპოვნია: <strong>{{ totalItemsCount }}</strong> ნივთი
+</span>

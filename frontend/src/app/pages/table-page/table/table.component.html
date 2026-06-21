@@ -7,4 +7,15 @@
       <th>ოპერაციები</th>
     </tr>
   </thead>
+  <tbody>
+    <tr app-item 
+        *ngFor="let row of items" 
+        [item]="row" 
+        (delete)="onItemDelete($event)">
+    </tr>
+    
+    <tr *ngIf="items.length === 0">
+      <td colspan="4">სია ცარიელია</td> 
+    </tr>
+  </tbody>
 </table>

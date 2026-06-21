@@ -1,0 +1,22 @@
+<div>
+  <button
+    [disabled]="currentPage === 1"
+    (click)="goToPage(currentPage - 1)"
+  >
+    &lsaquo;
+  </button>
+
+  <button
+    *ngFor="let page of pages"
+    (click)="goToPage(page)"
+  >
+    {{ page }}
+  </button>
+
+  <button
+    [disabled]="currentPage === totalPages"
+    (click)="goToPage(currentPage + 1)"
+  >
+    &rsaquo;
+  </button>
+</div>

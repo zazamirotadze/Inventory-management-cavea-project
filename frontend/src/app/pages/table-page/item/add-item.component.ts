@@ -1,0 +1,44 @@
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { ItemService } from '@shared/services/item.service';
+import { LOCATIONS_LIST } from '@shared/constants/item.constants';
+
+@Component({
+  selector: 'app-add-item',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  templateUrl: './add-item.component.html',
+  styleUrls: ['./add-item.component.css']
+})
+export class AddItemComponent {
+  private fb = inject(FormBuilder);
+  private itemService = inject(ItemService);
+  private router = inject(Router);
+
+  protected locations = LOCATIONS_LIST;
+
+  itemForm = this.fb.group({
+    name: ['', [Validators.required]],
+    location: ['', [Validators.required]],
+    price: [null, [Validators.required, Validators.min(0)]]
+  });
+
+  onSubmit(): void {
+    if (this.itemForm.invalid) {
+      this.itemForm.markAllAsTouched();
+      return;
+    }
+
+    const formValue = this.itemForm.value;
+    
+    this.itemService.addItem({
+      name: formValue.name!,
+      location: formValue.location!,
+      price: formValue.price!
+    });
+
+    this.router.navigate(['/']);
+  }
+}
