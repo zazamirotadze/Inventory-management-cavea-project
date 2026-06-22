@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                          /* დააკომპილირებს თანამედროვე JS-ში */
+    "module": "commonjs",                        /* Node.js-ის სტანდარტული მოდულები */
+    "lib": ["es2022"],                           /* მხოლოდ JS-ის ბიბლიოთეკები, ბრაუზერის (DOM) გარეშე */
+    "outDir": "./dist",                          /* კომპილაციის მერე გამზადებული კოდი ჩაჯდება dist ფოლდერში */
+    "rootDir": "./src",                          /* საიდან უნდა წაიკითხოს .ts ფაილები */
+    "strict": true,                              /* მკაცრი ტიპიზაციის ჩართვა (კრიტიკულია სექუელაიზისთვის) */
+    "esModuleInterop": true,                     /* აადვილებს ბიბლიოთეკებიდან იმპორტებს */
+    "skipLibCheck": true,                        /* აჩქარებს კომპილაციას */
+    "forceConsistentCasingInFileNames": true,     /* ფაილის სახელებში დიდ-პატარა ასოების კონტროლი */
+    "emitDecoratorMetadata": true,               /* საჭიროა Sequelize-ისთვის */
+    "experimentalDecorators": true               /* საჭიროა Sequelize-ისთვის */
+  },
+  "include": ["src/**/*"]                        /* კომპილაცია შეეხება მხოლოდ src ფოლდერს */
+}
