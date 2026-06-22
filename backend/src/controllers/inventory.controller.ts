@@ -4,10 +4,13 @@ import { WhereOptions } from 'sequelize';
 
 export const getInventories = async (req: Request, res: Response): Promise<void> => {
   try {
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 20;
+    const offset = (page - 1) * limit;
     const { location, sortBy } = req.query;
 
     const whereClause: WhereOptions = {};
-    
+
     if (location && location !== 'all') {
       whereClause.location = location;
     }
@@ -15,17 +18,26 @@ export const getInventories = async (req: Request, res: Response): Promise<void>
     let orderClause: any = [['name', 'ASC']]; 
 
     if (sortBy === 'price') {
-      orderClause = [['price', 'ASC']];
+      orderClause = [['price', 'ASC']]; 
     } else if (sortBy === 'name') {
-      orderClause = [['name', 'ASC']];  
+      orderClause = [['name', 'ASC']]; 
     }
 
-    const items = await Inventory.findAll({
+    const { count, rows } = await Inventory.findAndCountAll({
       where: whereClause,
-      order: orderClause
+      order: orderClause,
+      limit: limit, 
+      offset: offset 
     });
 
-    res.status(200).json(items);
+    const totalPages = Math.ceil(count / limit);
+
+    res.status(200).json({
+      items: rows,
+      totalItems: count,
+      totalPages: totalPages
+    });
+
   } catch (error) {
     res.status(500).json({ message: 'სერვერის შეცდომა სიის წამოღებისას', error });
   }
@@ -35,13 +47,13 @@ export const createInventory = async (req: Request, res: Response): Promise<void
   try {
     const { name, price, location } = req.body;
 
-    if (!name || price === undefined || !location) {
+    if (!name || price == undefined || !location) {
       res.status(400).json({ message: 'გთხოვთ შეავსოთ ყველა სავალდებულო ველი (name, price, location)' });
       return;
     }
 
     const newItem = await Inventory.create({ name, price, location });
-
+    
     res.status(201).json(newItem);
   } catch (error) {
     res.status(500).json({ message: 'სერვერის შეცდომა ნივთის შექმნისას', error });
@@ -49,9 +61,14 @@ export const createInventory = async (req: Request, res: Response): Promise<void
 };
 
 
-export const deleteInventory = async (req: Request, res: Response): Promise<void> => {
+export const deleteInventory = async (req: Request<{ id: string }> , res: Response): Promise<void> => {
   try {
-    const { id } = req.params;
+    const id = parseInt(req.params.id, 10);
+
+    if (isNaN(id)) {
+      res.status(400).json({ message: 'ნივთის ID უნდა იყოს რიცხვი' });
+      return;
+    }
 
     const deletedCount = await Inventory.destroy({
       where: { id }

@@ -26,19 +26,26 @@ export class AddItemComponent {
   });
 
   onSubmit(): void {
-    if (this.itemForm.invalid) {
-      this.itemForm.markAllAsTouched();
-      return;
-    }
+  if (this.itemForm.invalid) {
+    this.itemForm.markAllAsTouched();
+    return;
+  }
 
-    const formValue = this.itemForm.value;
-    
-    this.itemService.addItem({
-      name: formValue.name!,
-      location: formValue.location!,
-      price: formValue.price!
+  const formValue = this.itemForm.value;
+  
+  this.itemService.addItem({
+    name: formValue.name!,
+    location: formValue.location!,
+    price: Number(formValue.price)
+  }).subscribe({
+    next: (response) => {
+      console.log('ნივთი წარმატებით დაემატა:', response);
+      this.router.navigate(['/']); 
+    },
+      error: (err) => {
+        console.error('შეცდომა ნივთის დამატებისას:', err);
+        alert('მონაცემების შენახვა ვერ მოხერხდა. შეამოწმეთ კონსოლი.');
+      }
     });
-
-    this.router.navigate(['/']);
   }
 }

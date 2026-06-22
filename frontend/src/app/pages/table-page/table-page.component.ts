@@ -1,12 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms'; // 👈 აუცილებელია select-ების [(ngModel)]-ისთვის
+import { FormsModule } from '@angular/forms'; 
 import { TableComponent } from './table/table.component';
 import { PaginationComponent } from './pagination/pagination.component';
 import { ItemService } from '@shared/services/item.service';
 import { Item } from '@shared/types/item.types.mjs';
-import { LOCATIONS_LIST } from '@shared/constants/item.constants'; // 👈 კონსტანტების იმპორტი
+import { LOCATIONS_LIST } from '@shared/constants/item.constants';
 
 @Component({
   selector: 'app-table-page',
@@ -19,9 +19,10 @@ export class TablePageComponent implements OnInit {
   private itemService = inject(ItemService);
 
   displayedItems: Item[] = [];
+  isLoading = true;
   locations = LOCATIONS_LIST;
-  selectedLocation = 'ყველა';
-  sortBy = 'name';
+  selectedLocation = 'all'; 
+  sortBy = 'name';        
 
   currentPage = 1;
   totalItemsCount = 0;
@@ -32,13 +33,24 @@ export class TablePageComponent implements OnInit {
   }
 
   loadPage(): void {
-    this.displayedItems = this.itemService.getItemsForPage(this.currentPage, this.selectedLocation, this.sortBy);
-    this.totalItemsCount = this.itemService.getTotalItemsCount(this.selectedLocation);
-    this.totalPages = this.itemService.getTotalPages(this.selectedLocation);
-  }
+  this.isLoading = true;
+  this.itemService.getItems(this.currentPage, this.selectedLocation, this.sortBy)
+    .subscribe({
+      next: (response) => {
+        this.displayedItems = response.items;
+        this.totalItemsCount = response.totalItems;
+        this.totalPages = response.totalPages;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('შეცდომა ბექენდიდან მონაცემების წამოღებისას:', err);
+        this.isLoading = false;
+      }
+    });
+}
 
   onFilterOrSortChange(): void {
-    this.currentPage = 1;
+    this.currentPage = 1; 
     this.loadPage();
   }
 
@@ -48,16 +60,17 @@ export class TablePageComponent implements OnInit {
   }
 
   onItemDelete(itemId: number): void {
-    this.itemService.deleteItem(itemId);
-    
-    const currentTotalPages = this.itemService.getTotalPages(this.selectedLocation);
-
-    if (!currentTotalPages) {
-      this.currentPage = 1;
-    } else if (this.currentPage > currentTotalPages) {
-      this.currentPage = currentTotalPages;
+    if (confirm('ნამდვილად გსურთ ნივთის წაშლა?')) {
+      this.itemService.deleteItem(itemId).subscribe({
+        next: () => {
+          console.log('✅ ნივთი წარმატებით წაიშალა');
+          
+          this.loadPage();
+        },
+        error: (err) => {
+          console.error('❌ ნივთის წაშლა ჩაიშალა:', err);
+        }
+      });
     }
-    
-    this.loadPage();
   }
 }

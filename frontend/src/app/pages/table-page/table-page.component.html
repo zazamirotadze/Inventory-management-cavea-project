@@ -5,32 +5,36 @@
 
   <label>ადგილმდებარეობა:</label>
   <select [(ngModel)]="selectedLocation" (change)="onFilterOrSortChange()">
-    <option value="ყველა">ყველა</option>
-    <option *ngFor="let loc of locations" [value]="loc">
+    <option value="all">ყველა</option> <option *ngFor="let loc of locations" [value]="loc">
       {{ loc }}
     </option>
   </select>
 
   <label>სორტირება:</label>
   <select [(ngModel)]="sortBy" (change)="onFilterOrSortChange()">
-    <option value="name">სახელით</option>
-    <option value="price">ფასით</option>
+    <option value="name">სახელით</option>   <option value="price">ფასით</option>     
   </select>
 </div>
 
-<app-table 
-  [items]="displayedItems" 
-  (delete)="onItemDelete($event)">
-</app-table>
+<div *ngIf="isLoading">
+  იტვირთება...
+</div>
 
-<app-pagination  
-  *ngIf="totalPages > 1"
-  [currentPage]="currentPage" 
-  [totalPages]="totalPages" 
-  (pageChange)="onPageChange($event)"
->
-</app-pagination>
+<div *ngIf="!isLoading">
+  <app-table 
+    [items]="displayedItems" 
+    (delete)="onItemDelete($event)">
+  </app-table>
 
-<span>
-  სულ ნაპოვნია: <strong>{{ totalItemsCount }}</strong> ნივთი
-</span>
+  <app-pagination  
+    *ngIf="totalPages > 1"
+    [currentPage]="currentPage" 
+    [totalPages]="totalPages" 
+    (pageChange)="onPageChange($event)"
+  >
+  </app-pagination>
+
+  <span>
+    სულ ნაპოვნია: <strong>{{ totalItemsCount }}</strong> ნივთი
+  </span>
+</div>

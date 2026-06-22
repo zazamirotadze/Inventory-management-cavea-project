@@ -1,71 +1,38 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Item } from '@shared/types/item.types.mjs';
-import { LOCATIONS_LIST } from '@shared/constants/item.constants';
+
+const API_URL = 'http://localhost:3000/inventories';
 
 @Injectable({
-  providedIn: 'root' 
+  providedIn: 'root'
 })
 export class ItemService {
-  private allItems: Item[] = [];
   private itemsPerPage = 20;
+  private http = inject(HttpClient)
 
-  constructor() {
-    this.generateMockData();
-  }
-
-  private generateMockData(): void {
-    const locations = ['თბილისი', 'ბათუმი', 'ქუთაისი', 'რუსთავი', 'ზუგდიდი', 'გორი'];
-    const names = ['ლეპტოპი Lenovo', 'მაუსი Logitech', 'კლავიატურა Razer', 'მონიტორი Dell', 'ყურსასმენი Sony'];
-    
-    for (let i = 1; i <= 1025; i++) {
-      this.allItems.push({
-        id: i,
-        name: `${names[i % names.length]} #${i}`,
-        location: locations[i % locations.length],
-        price: Math.floor(Math.random() * 2000) + 100
-      });
-    }
-  }
-
-  getTotalItemsCount(location: string): number {
-    return this.allItems.length;
-  }
-
-  getTotalPages(location: string): number {
-    return Math.ceil(this.allItems.length / this.itemsPerPage);
-  }
-
-  getItemsForPage(page: number, location: string, sortBy: string): Item[] {
-    if (!page) {
-        return [];
+  getItems(page: number, location: string, sortBy: string): Observable<{ items: Item[], totalItems: number, totalPages: number }> {
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('limit', this.itemsPerPage.toString());
+      
+    if (location && location !== 'all') {
+      params = params.set('location', location);
     }
 
-    const startIndex = (page - 1) * this.itemsPerPage;
-    return this.allItems.slice(startIndex, startIndex + this.itemsPerPage);
+    if (sortBy) {
+      params = params.set('sortBy', sortBy);
+    }
+
+    return this.http.get<{ items: Item[], totalItems: number, totalPages: number }>(API_URL, { params });
   }
 
-  private getFilteredAndSortedItems(location: string, sortBy: string): Item[] {
-    let result = [...this.allItems];
-
-    return result;
+  deleteItem(id: number): Observable<void> {
+    return this.http.delete<void>(`${API_URL}/${id}`);
   }
 
-  deleteItem(id: number): void {
-    this.allItems = this.allItems.filter(item => item.id !== id);
-  }
-
-  addItem(newItemData: Omit<Item, 'id'>): void {
-    const maxId = this.allItems.length > 0 
-      ? Math.max(...this.allItems.map(item => item.id)) 
-      : 0;
-
-    const itemToAdd: Item = {
-      id: maxId + 1,
-      name: newItemData.name,
-      location: newItemData.location,
-      price: newItemData.price
-    };
-
-    this.allItems.unshift(itemToAdd);
+  addItem(newItemData: Omit<Item, 'id'>): Observable<Item> {
+    return this.http.post<Item>(API_URL, newItemData);
   }
 }
