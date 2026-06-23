@@ -1,21 +1,25 @@
-<table>
-  <thead>
-    <tr>
-      <th>ნივთის სახელი</th>
-      <th>ნივთის ადგილმდებარეობა</th>
-      <th>ფასი (ლარებში)</th>
-      <th>ოპერაციები</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr app-item 
-        *ngFor="let row of items" 
-        [item]="row" 
-        (delete)="onItemDelete($event)">
-    </tr>
-    
-    <tr *ngIf="items.length === 0">
-      <td colspan="4">სია ცარიელია</td> 
-    </tr>
-  </tbody>
-</table>
+<div class = 'table-responsive'>
+  <table class="table table-hover table-bordered align-middle text-center mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th scope="col">ნივთის სახელი</th>
+        <th scope="col">ნივთის ადგილმდებარეობა</th>
+        <th scope="col">ფასი (ლარებში)</th>
+        <th scope="col">ოპერაციები</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr app-item 
+          *ngFor="let row of items" 
+          [item]="row" 
+          (delete)="onItemDelete($event)">
+      </tr>
+      
+      <tr *ngIf="items.length === 0">
+        <td colspan="4" class="text-muted py-4 fs-5 bg-light">
+          სია ცარიელია
+        </td> 
+      </tr>
+    </tbody>
+  </table>
+</div>

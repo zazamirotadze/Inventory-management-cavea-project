@@ -1,40 +1,67 @@
-<div>
-  <h2>ახალი ნივთის დამატება</h2>
+<div class="container-sm">
+  <h2 class="text-dark fw-bold">ახალი ნივთის დამატება</h2>
 
-  <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="itemForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-3" novalidate>
     
     <div>
-      <label>სახელი:</label>
-      <input type="text" formControlName="name" placeholder="შეიყვანეთ სახელი" />
-      <div *ngIf="itemForm.get('name')?.touched && itemForm.get('name')?.invalid">
+      <label class="form-label fw-semibold">სახელი:</label>
+      <input 
+        type="text" 
+        formControlName="name" 
+        class="form-control" 
+        [class.is-invalid]="itemForm.get('name')?.touched && itemForm.get('name')?.invalid"
+        placeholder="შეიყვანეთ სახელი" 
+      />
+      <div class="invalid-feedback">
         სახელის შეყვანა სავალდებულოა
       </div>
     </div>
 
     <div>
-      <label>ადგილმდებარეობა:</label>
-      <select formControlName="location">
+      <label class="form-label fw-semibold">ადგილმდებარეობა:</label>
+      <select 
+        formControlName="location" 
+        class="form-select"
+        [class.is-invalid]="itemForm.get('location')?.touched && itemForm.get('location')?.invalid"
+      >
         <option value="" disabled selected>აირჩიეთ ადგილმდებარეობა</option>
         <option *ngFor="let loc of locations" [value]="loc">
           {{ loc }}
         </option>
       </select>
-      <div *ngIf="itemForm.get('location')?.touched && itemForm.get('location')?.invalid">
+      <div class="invalid-feedback">
         ადგილმდებარეობის არჩევა სავალდებულოა
       </div>
     </div>
 
     <div>
-      <label>ფასი (ლარებში):</label>
-      <input type="number" formControlName="price" placeholder="0.00" />
-      <div *ngIf="itemForm.get('price')?.touched && itemForm.get('price')?.invalid">
+      <label class="form-label fw-semibold">ფასი (ლარებში):</label>
+      <input 
+        type="number" 
+        formControlName="price" 
+        class="form-control" 
+        [class.is-invalid]="itemForm.get('price')?.touched && itemForm.get('price')?.invalid"
+        placeholder="0.00" 
+      />
+      <div class="invalid-feedback">
         გთხოვთ შეიყვანოთ ვალიდური ფასი
       </div>
     </div>
 
-    <div>
-      <button type="button" routerLink="/">უკან დაბრუნება</button>
-      <button type="submit" [disabled]="itemForm.invalid">დამატება</button>
+    <div class="d-flex justify-content-end gap-2">
+      <button 
+        type="button" 
+        routerLink="/" 
+        class="btn btn-outline-secondary"
+      >
+        უკან დაბრუნება
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+      >
+        დამატება
+      </button>
     </div>
 
   </form>

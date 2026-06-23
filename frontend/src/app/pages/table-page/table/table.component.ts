@@ -7,8 +7,7 @@ import { ItemComponent } from '../item/item.component';
   selector: 'app-table',
   standalone: true,
   imports: [ItemComponent, CommonModule],  
-  templateUrl: './table.component.html',
-  styleUrls: ['./table.component.css']
+  templateUrl: './table.component.html'
 })
 export class TableComponent {
   @Input() items: Item[] = [];

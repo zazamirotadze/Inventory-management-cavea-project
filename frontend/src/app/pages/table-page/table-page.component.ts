@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms'; 
+import { Title } from '@angular/platform-browser';
 import { TableComponent } from './table/table.component';
 import { PaginationComponent } from './pagination/pagination.component';
 import { ItemService } from '@shared/services/item.service';
@@ -12,11 +13,11 @@ import { LOCATIONS_LIST } from '@shared/constants/item.constants';
   selector: 'app-table-page',
   standalone: true, 
   templateUrl: './table-page.component.html',
-  styleUrls: ['./table-page.component.css'],
   imports: [TableComponent, PaginationComponent, CommonModule, RouterModule, FormsModule]
 })
 export class TablePageComponent implements OnInit {
   private itemService = inject(ItemService);
+  private titleService = inject(Title);
 
   displayedItems: Item[] = [];
   isLoading = true;
@@ -29,6 +30,7 @@ export class TablePageComponent implements OnInit {
   totalPages = 0;
 
   ngOnInit(): void {
+    this.titleService.setTitle('ინვენტარის ნივთების სია');
     this.loadPage();
   }
 

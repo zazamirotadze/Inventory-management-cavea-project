@@ -5,6 +5,6 @@ const router = Router();
 
 router.get('/', getInventories);
 router.post('/', createInventory);
-router.delete('/:id', deleteInventory);
+router.delete('/:inventoryID', deleteInventory);
 
 export default router;

@@ -1,22 +1,42 @@
-<div>
-  <button
-    [disabled]="currentPage === 1"
-    (click)="goToPage(currentPage - 1)"
-  >
-    &lsaquo;
-  </button>
+<nav aria-label="Page navigation" class="d-flex justify-content-center">
+  <ul class="pagination">
+    
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button 
+        class="page-link" 
+        (click)="goToPage(currentPage - 1)" 
+        [disabled]="currentPage === 1"
+        aria-label="Previous"
+      >
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+    </li>
 
-  <button
-    *ngFor="let page of pages"
-    (click)="goToPage(page)"
-  >
-    {{ page }}
-  </button>
+    <li 
+      *ngFor="let page of pages" 
+      class="page-item" 
+      [class.active]="page === currentPage"
+      [class.disabled]="page === '...'"
+    >
+      <button 
+        class="page-link" 
+        (click)="goToPage(page)"
+        [disabled]="page === '...'"
+      >
+        {{ page }}
+      </button>
+    </li>
 
-  <button
-    [disabled]="currentPage === totalPages"
-    (click)="goToPage(currentPage + 1)"
-  >
-    &rsaquo;
-  </button>
-</div>
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button 
+        class="page-link" 
+        (click)="goToPage(currentPage + 1)" 
+        [disabled]="currentPage === totalPages"
+        aria-label="Next"
+      >
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </li>
+
+  </ul>
+</nav>

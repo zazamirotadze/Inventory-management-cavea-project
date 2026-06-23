@@ -61,9 +61,9 @@ export const createInventory = async (req: Request, res: Response): Promise<void
 };
 
 
-export const deleteInventory = async (req: Request<{ id: string }> , res: Response): Promise<void> => {
+export const deleteInventory = async (req: Request<{ inventoryID: string }>, res: Response): Promise<void> => {
   try {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.inventoryID, 10)
 
     if (isNaN(id)) {
       res.status(400).json({ message: 'ნივთის ID უნდა იყოს რიცხვი' });
